@@ -5,6 +5,6 @@ metadata:
   name: myappconfig
   namespace: prod
 data:
-  DB_HOST: mysqldb
-  DB_PORT: 3306
-  APP_ENV: production
+  DB_HOST: "mysqldb"
+  DB_PORT: "3306"
+  APP_ENV: "production"
