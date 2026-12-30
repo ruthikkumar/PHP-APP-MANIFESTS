@@ -7,9 +7,11 @@ metadata:
 spec:
   serviceName: mysqldb
   replicas: 2
+
   selector:
     matchLabels:
       db: bankdb
+
   template:
     metadata:
       labels:
@@ -18,10 +20,10 @@ spec:
       containers:
         - name: dbcont
           image: ruthikrampalli/k8sproject2:dbimage
+
           ports:
-           - containerPort: 3306 
-          
-          #resources integration
+            - containerPort: 3306
+
           resources:
             requests:
               cpu: "250m"
@@ -30,20 +32,22 @@ spec:
               cpu: "500m"
               memory: "512Mi"
 
-          #secrets integration
           envFrom:
             - secretRef:
                 name: mydbsecret
 
- # volume integration
-volumeClaimTemplates:
-    - metadata:
-          name: mysql-storage
-      spec:
-         accessModes:
-              - ReadWriteOnce
+          volumeMounts:
+            - name: mysql-storage
+              mountPath: /var/lib/mysql
 
-         storageClassName: gp2
-         resources:
-             requests:
-                   storage: 2Gi
+  # Volume integration
+  volumeClaimTemplates:
+    - metadata:
+        name: mysql-storage
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: gp2
+        resources:
+          requests:
+            storage: 2Gi
