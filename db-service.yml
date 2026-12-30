@@ -1,0 +1,13 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysqldb
+  namespace: prod
+spec:
+  clusterIP: None
+  selector:
+    db: bankdb
+  ports:
+    - port: 3306
+      targetPort: 3306
