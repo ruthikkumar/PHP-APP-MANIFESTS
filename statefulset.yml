@@ -35,17 +35,15 @@ spec:
             - secretRef:
                 name: mydbsecret
 
-          # volume integration
-          volumeClaimTemplates:
-            - metadata:
-                name: mysql-storage
+ # volume integration
+volumeClaimTemplates:
+    - metadata:
+          name: mysql-storage
+      spec:
+         accessModes:
+              - ReadWriteOnce
 
-              spec:
-                accessModes:
-                  - ReadWriteOnce
-
-                storageClassName: gp2
-
-                resources:
-                  requests:
-                    storage: 2Gi
+         storageClassName: gp2
+         resources:
+             requests:
+                   storage: 2Gi
